@@ -104,10 +104,10 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
 .shop-it.locked{opacity:.55}
 .badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .bdg{background:var(--soft);border-radius:18px;padding:16px 10px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-.bdg .b-ico{font-size:42px;line-height:1}
+.bdg .b-ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;letter-spacing:-.03em;color:#7A5200;background:radial-gradient(circle at 35% 30%,#FFF3C4,#FFC94D 70%);box-shadow:inset 0 0 0 3px #F2B417,0 3px 8px rgba(196,140,0,.25)}
 .bdg b{font-size:15px;font-weight:900}
 .bdg small{font-size:12.5px;color:var(--sub);line-height:1.35}
-.bdg.off .b-ico{filter:grayscale(1);opacity:.35}
+.bdg.off .b-ico{color:#9AA3B5;background:#E6EAF2;box-shadow:inset 0 0 0 3px #D3D9E5}
 .bdg.off b{color:var(--sub)}
 .bdg.got{background:linear-gradient(160deg,#FFF7DB,#FFE9A8)}
 .res-reward{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:-6px 0 18px}
@@ -208,10 +208,10 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
 .next-pts{display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:#EAF0FF;border-radius:12px;padding:8px 14px;font-weight:700;color:var(--sub)}
 .next-pts b{color:var(--blue);font-size:20px}
 .keyboard{background:#fff;border-radius:26px;padding:14px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
-.krow{display:flex;gap:6px;justify-content:center}
-.key{flex:1;max-width:66px;height:clamp(46px,7.6vh,70px);border:none;border-radius:12px;background:#E5EAF4;font-weight:800;font-size:clamp(18px,2.1vw,25px);touch-action:manipulation;transition:background .2s,transform .06s}
+.krow{--kg:6px;display:flex;gap:var(--kg);justify-content:center}
+.key{flex:none;width:min(66px,calc((100% - 8 * var(--kg)) / 9));height:clamp(46px,7.6vh,70px);border:none;border-radius:12px;background:#E5EAF4;font-weight:800;font-size:clamp(18px,2.1vw,25px);touch-action:manipulation;transition:background .2s,transform .06s}
 .key:active{transform:scale(.93)}
-.key.wide{flex:1.7;max-width:116px;font-size:17px;background:#D6DEEE}
+.key.back{background:#D6DEEE;font-size:clamp(20px,2.3vw,27px)}
 .key.correct{background:var(--blue);color:#fff}
 .key.present{background:var(--yellow);color:#3A2A00}
 .key.absent{background:var(--gray);color:#fff}
@@ -254,7 +254,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
 .podium{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px 0 26px}
 .pod{background:var(--soft);border-radius:22px;padding:18px 22px;min-width:170px;text-align:center;border:3px solid var(--c)}
 .pod.first{background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.1);transform:scale(1.06)}
-.pod .medal{font-size:36px}
+.pod .medal{font-size:26px;font-weight:900}
 .pod .pname{font-weight:900;font-size:22px;margin:4px 0}
 .pod .pscore{font-size:40px;font-weight:900;color:var(--c)}
 .pod small{color:var(--sub);font-weight:700}
@@ -320,9 +320,8 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
   .team{padding:5px 8px}.tname{font-size:15px}.tscore{font-size:20px}.tdot{width:24px;height:24px;font-size:13px}
   .next-pts{margin-top:8px;padding:5px 10px}
   .keyboard{padding:8px 6px;border-radius:18px;gap:6px}
-  .krow{gap:4px}
+  .krow{--kg:4px}
   .key{height:50px;font-size:19px;border-radius:9px}
-  .key.wide{font-size:14px}
   .actions .btn{padding:10px;font-size:15px}
   .preview{min-height:30px;font-size:15px}.preview b{font-size:20px}
   .make-meta{grid-template-columns:1fr}
@@ -346,15 +345,15 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
   <h1 class="logo">어휘사냥</h1>
   <p class="tagline">낱말을 <b>자모로 풀어 써서</b> 추리하는 어휘 배틀</p>
   <div class="mode-grid">
-    <button class="mode-card" data-go="solo"><div class="mc-emoji">⚡</div><h2>개인전</h2><p>한 명씩 최대한 많이 맞혀요. 크롬북·태블릿에서 혼자 도전!</p></button>
-    <button class="mode-card" data-go="team"><div class="mc-emoji">🏆</div><h2>모둠전</h2><p>전자칠판 한 화면에서 모둠끼리 한 줄씩 번갈아 추리해요.</p></button>
-    <button class="mode-card" data-go="make"><div class="mc-emoji">✏️</div><h2>문제 만들기</h2><p>내가 고른 낱말을 링크·코드로 만들어 친구에게 보내요.</p></button>
+    <button class="mode-card" data-go="solo"><h2>개인전</h2><p>한 명씩 최대한 많이 맞혀요. 크롬북·태블릿에서 혼자 도전!</p></button>
+    <button class="mode-card" data-go="team"><h2>모둠전</h2><p>전자칠판 한 화면에서 모둠끼리 한 줄씩 번갈아 추리해요.</p></button>
+    <button class="mode-card" data-go="make"><h2>문제 만들기</h2><p>내가 고른 낱말을 링크·코드로 만들어 친구에게 보내요.</p></button>
   </div>
   <div class="code-box">
     <input id="codeInput" placeholder="친구에게 받은 문제 코드나 링크를 붙여 넣으세요" autocomplete="off">
     <button class="btn primary sm" id="codeGo">불러오기</button>
   </div>
-  <button class="link-btn" id="homeHelp">📘 게임 방법 보기</button>
+  <button class="link-btn" id="homeHelp">게임 방법 보기</button>
   <p class="privacy-note">이 사이트는 개인정보를 서버에 수집·저장하지 않습니다</p>
 </section>
 
@@ -365,7 +364,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
     <div class="panel-head"><button class="btn ghost sm" data-home>← 처음으로</button><h2>게임 준비</h2></div>
     <div class="field">
       <h3>게임 방식</h3>
-      <div class="seg" id="modeSeg"><button data-mode="solo">⚡ 개인전</button><button data-mode="team">🏆 모둠전</button></div>
+      <div class="seg" id="modeSeg"><button data-mode="solo">개인전</button><button data-mode="team">모둠전</button></div>
     </div>
     <div class="field">
       <h3>문제 세트 <small>여러 개 고르면 섞어서 나와요</small><button class="chip" id="selAll">전체 선택</button></h3>
@@ -374,7 +373,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
     <div class="field">
       <h3>제한 시간</h3>
       <div class="time-row">
-        <div class="seg" id="timeSeg"><button data-time="on">⏱ 시간 제한</button><button data-time="off">♾ 제한 없음</button></div>
+        <div class="seg" id="timeSeg"><button data-time="on">시간 제한</button><button data-time="off">제한 없음</button></div>
         <div class="minutes" id="minBox">
           <button class="round" data-min="-1">−</button>
           <input type="number" id="minInput" min="1" max="180" value="5" inputmode="numeric">
@@ -386,7 +385,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
     </div>
     <div class="field">
       <h3>입력 규칙 <small>사전에 없는 말을 넣으면 다시 쓰게 해요</small></h3>
-      <div class="seg" id="dictSeg"><button data-dict="on">📖 사전 낱말만</button><button data-dict="off">🔤 아무 글자 조합</button></div>
+      <div class="seg" id="dictSeg"><button data-dict="on">사전 낱말만</button><button data-dict="off">아무 글자 조합</button></div>
     </div>
     <div class="field" id="teamField">
       <h3>모둠 <small>이름을 눌러 바꿀 수 있어요</small></h3>
@@ -397,7 +396,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
       <h3>이름 <small>선택 · 결과 화면에 표시돼요</small></h3>
       <input class="text-in" id="playerName" placeholder="예: 홍길동" maxlength="20">
     </div>
-    <button class="btn primary big" id="startBtn" style="width:100%">게임 시작 ▶</button>
+    <button class="btn primary big" id="startBtn" style="width:100%">게임 시작</button>
   </div>
 </section>
 
@@ -425,8 +424,9 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
       <div class="status-card" id="status"></div>
       <div class="keyboard" id="keyboard"></div>
       <div class="actions">
-        <button class="btn ghost" id="skipTurnBtn">차례 넘기기 ⏭</button>
         <button class="btn warn" id="passBtn">패스 · 정답 보기</button>
+        <button class="btn ghost" id="skipTurnBtn">차례 넘기기</button>
+        <button class="btn primary" id="submitBtn">제출</button>
       </div>
     </aside>
   </main>
@@ -439,7 +439,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
 <section id="make" class="screen setup">
   <button class="home-logo" data-home title="처음 화면으로">어휘사냥</button>
   <div class="panel">
-    <div class="panel-head"><button class="btn ghost sm" data-home>← 처음으로</button><h2>✏️ 문제 만들기</h2></div>
+    <div class="panel-head"><button class="btn ghost sm" data-home>← 처음으로</button><h2>문제 만들기</h2></div>
     <div class="make-meta">
       <label>문제 묶음 이름<input class="text-in" id="makeTitle" placeholder="예: 과학 3단원 낱말 퀴즈" maxlength="30"></label>
       <label>만든 사람<input class="text-in" id="makeAuthor" placeholder="예: 홍길동" maxlength="20"></label>
@@ -449,7 +449,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
       <div id="makeRows"></div>
       <button class="btn ghost" id="addRow">+ 낱말 추가</button>
     </div>
-    <button class="btn primary big" id="makeBtn" style="width:100%">🔗 공유 링크·코드 만들기</button>
+    <button class="btn primary big" id="makeBtn" style="width:100%">공유 링크·코드 만들기</button>
     <div id="makeOut"></div>
   </div>
 </section>
@@ -569,7 +569,7 @@ function evaluate(g,a){
 /* ---------- 문제 세트 ---------- */
 function W(txt){return txt.trim().split('\n').map(l=>{const i=l.indexOf('|');return{w:l.slice(0,i).trim(),m:l.slice(i+1).trim()}})}
 const SETS=[
-{id:'social',size:'small',name:'사회·역사 용어',emoji:'🏛️',desc:'민주주의, 경제, 우리 역사',words:W(`
+{id:'social',size:'small',name:'사회·역사 용어',emoji:'',desc:'민주주의, 경제, 우리 역사',words:W(`
 민주주의|국민이 나라의 주인이 되어 나라의 일을 스스로 결정하는 정치 제도
 헌법|나라를 다스리는 가장 기본이 되는 최고의 법
 인권|사람이라면 누구나 태어날 때부터 가지는 기본적인 권리
@@ -603,7 +603,7 @@ const SETS=[
 의무|사람으로서 마땅히 해야 할 일 (예: 국민의 의무 - 납세, 국방, 교육, 근로)
 기후|한 지역에서 오랜 기간에 걸쳐 나타나는 평균적인 날씨
 `)},
-{id:'science',size:'small',name:'과학 용어',emoji:'🔬',desc:'용해, 열, 태양계, 생물과 환경',words:W(`
+{id:'science',size:'small',name:'과학 용어',emoji:'',desc:'용해, 열, 태양계, 생물과 환경',words:W(`
 용해|어떤 물질이 다른 물질에 녹아 골고루 섞이는 현상
 용액|녹는 물질이 녹이는 물질에 골고루 섞여 있는 물질 (예: 설탕물)
 용질|용액에서 녹는 물질 (설탕물의 설탕)
@@ -644,7 +644,7 @@ const SETS=[
 먹이사슬|생물들의 먹고 먹히는 관계가 사슬처럼 이어져 있는 것
 남중고도|태양이 정남쪽에 있을 때의 높이. 하루 중 태양이 가장 높이 뜬 때예요
 `)},
-{id:'daily',size:'big',name:'어휘력',emoji:'✨',desc:'모두 6칸 낱말 · 생활 속 우리말과 교과 어휘',words:W(`
+{id:'daily',size:'big',name:'어휘력',emoji:'',desc:'모두 6칸 낱말 · 생활 속 우리말과 교과 어휘',words:W(`
 소나기|갑자기 세차게 쏟아지다가 곧 그치는 비
 핑계|잘못을 감추려고 다른 일을 내세움
 김장|겨우내 먹을 김치를 한꺼번에 많이 담그는 일
@@ -1738,7 +1738,7 @@ function confetti(){
 function showHelp(){
   const sg=['ㄲ=ㄱ+ㄱ','ㄸ=ㄷ+ㄷ','ㅃ=ㅂ+ㅂ','ㅆ=ㅅ+ㅅ','ㅉ=ㅈ+ㅈ','ㅐ=ㅏ+ㅣ','ㅔ=ㅓ+ㅣ','ㅒ=ㅑ+ㅣ','ㅖ=ㅕ+ㅣ','ㅘ=ㅗ+ㅏ','ㅙ=ㅗ+ㅏ+ㅣ','ㅚ=ㅗ+ㅣ','ㅝ=ㅜ+ㅓ','ㅞ=ㅜ+ㅓ+ㅣ','ㅟ=ㅜ+ㅣ','ㅢ=ㅡ+ㅣ','ㄳ=ㄱ+ㅅ','ㄵ=ㄴ+ㅈ','ㄶ=ㄴ+ㅎ','ㄺ=ㄹ+ㄱ','ㄻ=ㄹ+ㅁ','ㄼ=ㄹ+ㅂ','ㄾ=ㄹ+ㅌ','ㅀ=ㄹ+ㅎ','ㅄ=ㅂ+ㅅ'];
   openModal(`
-  <div class="m-title">📘 어휘사냥 게임 방법</div>
+  <div class="m-title">어휘사냥 게임 방법</div>
   <div class="help">
     <p>숨어 있는 낱말을 <b>자모로 하나하나 풀어 써서</b> 맞혀요. 칸 수 = 자모 개수예요.</p>
     <div class="ex"><b>제사</b>${tilesHTML(decompose('제사'),'')}<span>5칸</span></div>
@@ -1816,7 +1816,7 @@ function getCustom(){const s=customSets();return s.length?s:(memCustom||[])}
 /* ---------- 게임 준비 ---------- */
 const setup={mode:'solo',selected:new Set(['daily']),timeOn:false,dictOn:true,minutes:5,teamCount:4,teamNames:[]};
 function allSets(){
-  return [...SETS,...getCustom().map(c=>({id:c.id,name:c.t,emoji:'✏️',desc:(c.a?c.a+' 님이 만듦':'직접 만든 문제'),words:c.w.map(([w,m])=>({w,m})),custom:true}))];
+  return [...SETS,...getCustom().map(c=>({id:c.id,name:c.t,emoji:'',desc:(c.a?c.a+' 님이 만듦':'직접 만든 문제'),words:c.w.map(([w,m])=>({w,m})),custom:true}))];
 }
 function renderSetup(){
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===setup.mode));
@@ -1824,7 +1824,7 @@ function renderSetup(){
   setup.selected=new Set([...setup.selected].filter(id=>sets.some(s=>s.id===id)));
   $('#setGrid').innerHTML=[...sets].sort((a,b)=>(b.size==='big')-(a.size==='big')).map(s=>`
     <button class="set-card ${s.size||''} ${setup.selected.has(s.id)?'on':''}" data-set="${s.id}">
-      <span class="sc-emoji">${s.emoji}</span><span class="sc-txt"><span class="sc-name">${esc(s.name)}</span>
+      <span class="sc-txt"><span class="sc-name">${esc(s.name)}</span>
       <span class="sc-desc">${esc(s.desc)} · ${s.words.length}개</span></span>
       <span class="sc-check">✓</span>
       ${s.custom?`<span class="sc-del" data-del="${s.id}">삭제</span>`:''}
@@ -1867,7 +1867,7 @@ function startGame(){
   const seen=new Set(),pool=[];
   sets.forEach(s=>s.words.forEach(o=>{
     const a=decompose(o.w); if(!a||a.length<2||seen.has(o.w)) return;
-    seen.add(o.w); pool.push({w:o.w,m:o.m||'',tag:s.emoji+' '+s.name,sid:s.id});
+    seen.add(o.w); pool.push({w:o.w,m:o.m||'',tag:s.name,sid:s.id});
   }));
   if(!pool.length) return toast('풀 수 있는 낱말이 없어요');
   setup.minutes=clampMin($('#minInput').value);
@@ -1876,7 +1876,7 @@ function startGame(){
      limit:setup.timeOn?setup.minutes*60:0,left:setup.minutes*60,elapsed:0,over:false,busy:false,turn:0,
      playerName:$('#playerName').value.trim(),
      teams:team?Array.from({length:setup.teamCount},(_,i)=>({name:(setup.teamNames[i]||'').trim()||`${i+1}모둠`,color:TEAM_COLORS[i],score:0,solved:0})):null};
-  $('#tbMode').textContent=(team?'🏆 모둠전':'⚡ 개인전')+' · '+(sets.length>1?`${sets.length}개 세트 섞기`:sets[0].name);
+  $('#tbMode').textContent=(team?'모둠전':'개인전')+' · '+(sets.length>1?`${sets.length}개 세트 섞기`:sets[0].name);
   $('#skipTurnBtn').style.display=team?'':'none';
   show('game'); nextWord(); renderTimer();
   clearInterval(timerId); timerId=setInterval(tick,1000);
@@ -1980,23 +1980,23 @@ function wordModal(title,sub,p){
     <div class="meaning"><b>뜻</b>${m}</div>`;
 }
 function solved(){
-  const att=G.rows.length, p=ptsFor(att); G.curDone=true; let title='🎉 정답!';
+  const att=G.rows.length, p=ptsFor(att); G.curDone=true; let title='정답!';
   if(G.teams){
-    const t=G.teams[G.turn]; t.score+=p; t.solved++; title=`🎉 ${esc(t.name)} 정답!`;
+    const t=G.teams[G.turn]; t.score+=p; t.solved++; title=`${esc(t.name)} 정답!`;
     G.history.push({...G.cur,status:'solved',att,p,team:G.turn});
     G.turn=(G.turn+1)%G.teams.length;
   }else{G.score+=p;G.history.push({...G.cur,status:'solved',att,p});progSolve(att,p,G.cur.sid)}
   renderStatus(); confetti();
   openModal(wordModal(title,`${att}번 만에 맞혔어요!`,p)+
-    `<div class="m-actions"><button class="btn primary big" data-act="next" data-primary>다음 문제 ▶</button></div>`,{next:nextWord});
+    `<div class="m-actions"><button class="btn primary big" data-act="next" data-primary>다음 문제</button></div>`,{next:nextWord});
 }
 function pass(){
   if(!G||G.over||G.busy||modalOpen()) return;
   G.curDone=true; G.history.push({...G.cur,status:'pass',att:G.rows.length,p:0});
   if(G.teams) G.turn=(G.turn+1)%G.teams.length;
   renderStatus();
-  openModal(wordModal('🙈 패스!','정답을 확인해 볼까요?',0)+
-    `<div class="m-actions"><button class="btn primary big" data-act="next" data-primary>다음 문제 ▶</button></div>`,{next:nextWord});
+  openModal(wordModal('패스','정답을 확인해 볼까요?',0)+
+    `<div class="m-actions"><button class="btn primary big" data-act="next" data-primary>다음 문제</button></div>`,{next:nextWord});
 }
 function skipTurn(){
   if(!G||!G.teams||G.over||G.busy||modalOpen()) return;
@@ -2030,16 +2030,16 @@ function tick(){
 }
 function renderTimer(){
   const el=$('#timer');
-  el.innerHTML=`<small>${G.limit?'남은 시간':'♾ 걸린 시간'}</small><span>${fmt(G.limit?G.left:G.elapsed)}</span>`;
+  el.innerHTML=`<small>${G.limit?'남은 시간':'걸린 시간'}</small><span>${fmt(G.limit?G.left:G.elapsed)}</span>`;
   el.classList.toggle('low',!!G.limit&&G.left<=10);
 }
 function finish(){G.over=true;clearInterval(timerId);renderStatus()}
 function timeUp(){
   finish(); const cur=!G.curDone;
   if(cur){G.history.push({...G.cur,status:'timeout',att:G.rows.length,p:0});G.curDone=true}
-  openModal(`<div class="m-title">⏰ 시간 끝!</div>`+
+  openModal(`<div class="m-title">시간 끝!</div>`+
     (cur?`<div class="m-sub">마지막 문제의 정답은</div><div class="ans-tiles">${tilesHTML(G.answer)}</div><div class="word-big">${esc(G.cur.w)}</div><div class="meaning"><b>뜻</b>${esc(G.cur.m||'뜻이 등록되지 않은 낱말이에요')}</div>`:'<div class="m-sub" style="margin:14px 0 22px">수고했어요! 결과를 확인해 볼까요?</div>')+
-    `<div class="m-actions"><button class="btn primary big" data-act="res" data-primary>결과 보기 🏁</button></div>`,{res:showResults});
+    `<div class="m-actions"><button class="btn primary big" data-act="res" data-primary>결과 보기</button></div>`,{res:showResults});
 }
 function quit(){
   if(!G||G.over) return;
@@ -2054,7 +2054,7 @@ function showResults(){
   let top='';
   if(G.teams){
     const sorted=[...G.teams].sort((a,b)=>b.score-a.score);
-    let rank=0,prev=null; const medals=['🥇','🥈','🥉'];
+    let rank=0,prev=null; const medals=[];
     top=`<div class="res-hero" style="padding-bottom:6px"><div class="res-label">모둠전 최종 결과</div></div><div class="podium">${sorted.map((t,i)=>{
       if(t.score!==prev){rank=i;prev=t.score}
       return `<div class="pod ${rank===0?'first':''}" style="--c:${t.color}"><div class="medal">${medals[rank]||`${rank+1}위`}</div>
@@ -2064,15 +2064,15 @@ function showResults(){
     const time=G.limit?`${Math.round(G.limit/60)}분 도전`:`${fmt(G.elapsed)} 동안`;
     top=`<div class="res-hero"><div class="res-label">${G.playerName?esc(G.playerName)+' 님의 ':''}최종 점수</div>
       <div class="res-score">${G.score}<small>점</small></div>
-      ${(()=>{progGameEnd();const nb=G.newBadges||[];return `<div class="res-reward"><span class="rr">🪙 +${G.score} 포인트 (모은 포인트 ${prog().pts})</span>${nb.map(b=>`<span class="rr">🏅 새 배지 ${b[1]} ${b[2]}</span>`).join('')}</div>`})()}
-      <div class="res-stats"><span>⏱ ${time}</span><span>맞힌 낱말<b>${sv.length}</b></span><span>패스<b>${h.filter(x=>x.status==='pass').length}</b></span><span>평균 도전<b>${avg}번</b></span></div></div>`;
+      ${(()=>{progGameEnd();const nb=G.newBadges||[];return `<div class="res-reward"><span class="rr">+${G.score} 포인트 (모은 포인트 ${prog().pts})</span>${nb.map(b=>`<span class="rr">새 배지 · ${b[2]}</span>`).join('')}</div>`})()}
+      <div class="res-stats"><span>${time}</span><span>맞힌 낱말<b>${sv.length}</b></span><span>패스<b>${h.filter(x=>x.status==='pass').length}</b></span><span>평균 도전<b>${avg}번</b></span></div></div>`;
   }
   const cards=h.map(x=>`<div class="wcard ${x.status}"><div class="wc-top"><b>${esc(x.w)}</b><span class="wc-tag">${esc(x.tag)}</span>
     <span class="wc-st">${G.teams&&x.status==='solved'?`<span style="color:${G.teams[x.team].color}">●</span> ${esc(G.teams[x.team].name)} · `:''}${st(x)}</span></div>
     <p>${esc(x.m||'뜻이 등록되지 않은 낱말이에요')}</p></div>`).join('');
-  $('#resultPanel').innerHTML=top+`<h3 class="res-h">📚 오늘 만난 낱말 (${h.length})</h3>
+  $('#resultPanel').innerHTML=top+`<h3 class="res-h">오늘 만난 낱말 (${h.length})</h3>
     <div class="word-list">${cards||'<p class="empty">아직 푼 문제가 없어요</p>'}</div>
-    <div class="res-actions"><button class="btn primary big" id="rAgain">같은 설정으로 다시 ▶</button><button class="btn ghost big" id="rSetup">설정 바꾸기</button><button class="btn ghost big" id="rHome">처음으로</button></div>`;
+    <div class="res-actions"><button class="btn primary big" id="rAgain">같은 설정으로 다시</button><button class="btn ghost big" id="rSetup">설정 바꾸기</button><button class="btn ghost big" id="rHome">처음으로</button></div>`;
   $('#rAgain').onclick=startGame; $('#rSetup').onclick=()=>{renderSetup();show('setup')}; $('#rHome').onclick=()=>show('home');
   show('results'); if(G.score>0||(G.teams&&G.teams.some(t=>t.score))) confetti();
 }
@@ -2080,29 +2080,29 @@ function showResults(){
 /* ---------- 내 캐릭터 · 포인트 · 배지 (이 기기 localStorage에만 저장) ---------- */
 const SHOP={
   body:{name:'캐릭터',items:[['chick','🐣','병아리',0],['rabbit','🐰','토끼',40],['bear','🐻','곰',40],['cat','🐱','고양이',60],['fox','🦊','여우',80],['panda','🐼','판다',100],['tiger','🐯','호랑이',150],['lion','🦁','사자',200],['owl','🦉','부엉이',250],['dragon','🐲','용',400],['unicorn','🦄','유니콘',600]]},
-  hat:{name:'모자',items:[['none','✖️','없음',0],['cap','🧢','야구모자',30],['ribbon','🎀','리본',30],['flower','🌸','꽃',50],['grad','🎓','학사모',120],['tophat','🎩','신사모자',200],['crown','👑','왕관',500]]},
-  item:{name:'소품',items:[['none','✖️','없음',0],['pencil','✏️','연필',20],['book','📚','책',50],['glass','🔍','돋보기',80],['star','⭐','별',120],['trophy','🏆','트로피',300]]},
+  hat:{name:'모자',items:[['none','✕','없음',0],['cap','🧢','야구모자',30],['ribbon','🎀','리본',30],['flower','🌸','꽃',50],['grad','🎓','학사모',120],['tophat','🎩','신사모자',200],['crown','👑','왕관',500]]},
+  item:{name:'소품',items:[['none','✕','없음',0],['pencil','✏️','연필',20],['book','📚','책',50],['glass','🔍','돋보기',80],['star','⭐','별',120],['trophy','🏆','트로피',300]]},
   bg:{name:'배경',items:[['sky','#DCE7FF','하늘',0],['mint','#C8F2E1','민트',20],['peach','#FFDCC8','복숭아',20],['lemon','#FFF1B8','레몬',30],['grape','#E3D4FF','포도',50],['sunset','linear-gradient(135deg,#FFB86B,#FF6B9A)','노을',150],['night','linear-gradient(135deg,#1E2A78,#6B4BD8)','별밤',250],['rainbow','linear-gradient(135deg,#FF9AA2,#FFDAC1,#E2F0CB,#B5EAD7,#C7CEEA)','무지개',400]]}
 };
 const BADGES=[
-  ['first','🌱','첫 정답','처음으로 낱말을 맞혔어요',p=>p.solved>=1],
-  ['solve10','📗','낱말 새싹','낱말 10개 맞히기',p=>p.solved>=10],
-  ['solve50','📘','낱말 탐험가','낱말 50개 맞히기',p=>p.solved>=50],
-  ['solve100','📙','낱말 사냥꾼','낱말 100개 맞히기',p=>p.solved>=100],
-  ['solve300','📚','낱말 박사','낱말 300개 맞히기',p=>p.solved>=300],
-  ['solve1000','👑','어휘 왕','낱말 1000개 맞히기',p=>p.solved>=1000],
-  ['oneshot','🎯','단번에!','첫 번째 도전에 맞히기',p=>p.oneShot>=1],
-  ['oneshot10','🏹','명사수','첫 번째 도전에 10번 맞히기',p=>p.oneShot>=10],
-  ['streak5','🔥','불꽃 연속','한 판에서 패스 없이 5개 연속 맞히기',p=>p.bestStreak>=5],
-  ['streak10','☄️','멈추지 않아','한 판에서 패스 없이 10개 연속 맞히기',p=>p.bestStreak>=10],
-  ['score50','💯','50점 돌파','한 판에서 50점 이상',p=>p.bestScore>=50],
-  ['score100','🚀','100점 돌파','한 판에서 100점 이상',p=>p.bestScore>=100],
-  ['day3','📅','꾸준함','3일 연속 맞히기',p=>p.bestDays>=3],
-  ['day7','🗓️','일주일 개근','7일 연속 맞히기',p=>p.bestDays>=7],
-  ['social','🏛️','사회 탐구왕','사회·역사 용어 10개 맞히기',p=>(p.bySet.social||0)>=10],
-  ['science','🔬','과학 탐구왕','과학 용어 10개 맞히기',p=>(p.bySet.science||0)>=10],
-  ['shop3','🎁','멋쟁이','꾸미기 아이템 3개 사기',p=>p.bought>=3],
-  ['rich','🪙','부자','포인트 1000점 모으기',p=>p.earned>=1000]
+  ['first','첫','첫 정답','처음으로 낱말을 맞혔어요',p=>p.solved>=1],
+  ['solve10','10','낱말 새싹','낱말 10개 맞히기',p=>p.solved>=10],
+  ['solve50','50','낱말 탐험가','낱말 50개 맞히기',p=>p.solved>=50],
+  ['solve100','100','낱말 사냥꾼','낱말 100개 맞히기',p=>p.solved>=100],
+  ['solve300','300','낱말 박사','낱말 300개 맞히기',p=>p.solved>=300],
+  ['solve1000','1000','어휘 왕','낱말 1000개 맞히기',p=>p.solved>=1000],
+  ['oneshot','단번','단번에!','첫 번째 도전에 맞히기',p=>p.oneShot>=1],
+  ['oneshot10','명중','명사수','첫 번째 도전에 10번 맞히기',p=>p.oneShot>=10],
+  ['streak5','5연속','불꽃 연속','한 판에서 패스 없이 5개 연속 맞히기',p=>p.bestStreak>=5],
+  ['streak10','10연속','멈추지 않아','한 판에서 패스 없이 10개 연속 맞히기',p=>p.bestStreak>=10],
+  ['score50','50점','50점 돌파','한 판에서 50점 이상',p=>p.bestScore>=50],
+  ['score100','100점','100점 돌파','한 판에서 100점 이상',p=>p.bestScore>=100],
+  ['day3','3일','꾸준함','3일 연속 맞히기',p=>p.bestDays>=3],
+  ['day7','7일','일주일 개근','7일 연속 맞히기',p=>p.bestDays>=7],
+  ['social','사회','사회 탐구왕','사회·역사 용어 10개 맞히기',p=>(p.bySet.social||0)>=10],
+  ['science','과학','과학 탐구왕','과학 용어 10개 맞히기',p=>(p.bySet.science||0)>=10],
+  ['shop3','멋','멋쟁이','꾸미기 아이템 3개 사기',p=>p.bought>=3],
+  ['rich','1000P','부자','포인트 1000점 모으기',p=>p.earned>=1000]
 ];
 const PROG0={pts:0,earned:0,solved:0,oneShot:0,bestStreak:0,bestScore:0,games:0,bySet:{},lastDay:'',days:0,bestDays:0,bought:0,
   owned:['body:chick','hat:none','item:none','bg:sky'],equip:{body:'chick',hat:'none',item:'none',bg:'sky'},badges:[]};
@@ -2119,7 +2119,7 @@ function checkBadges(){
   const p=prog(), got=[];
   BADGES.forEach(b=>{if(!p.badges.includes(b[0])&&b[4](p)){p.badges.push(b[0]);got.push(b)}});
   if(G&&!G.teams){G.newBadges=(G.newBadges||[]).concat(got)}
-  if(got.length){saveProg(); got.forEach((b,i)=>setTimeout(()=>toast(`🏅 새 배지! ${b[1]} ${b[2]}`),900+i*1600))}
+  if(got.length){saveProg(); got.forEach((b,i)=>setTimeout(()=>toast(`새 배지를 받았어요 · ${b[2]}`),900+i*1600))}
   return got;
 }
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -2142,14 +2142,14 @@ function progGameEnd(){
 }
 function renderMe(){
   const P=prog(); paintAva($('#meAva'),P.equip);
-  $('#mePts').textContent=`🪙 ${P.pts} · 🏅 ${P.badges.length}/${BADGES.length}`;
+  $('#mePts').textContent=`${P.pts}P · 배지 ${P.badges.length}/${BADGES.length}`;
 }
 let roomTab='body';
 function renderRoom(){
   const P=prog(); paintAva($('#roomAva'),P.equip);
-  $('#roomPts').textContent=`🪙 ${P.pts} 포인트`;
+  $('#roomPts').textContent=`${P.pts} 포인트`;
   $('#roomSub').textContent=`맞힌 낱말 ${P.solved}개 · 배지 ${P.badges.length}/${BADGES.length}개 · 연속 ${P.days}일째`;
-  $('#roomTabs').innerHTML=[...Object.entries(SHOP).map(([k,v])=>[k,v.name]),['badge','🏅 배지']].map(([k,n])=>`<button data-tab="${k}" class="${roomTab===k?'on':''}">${n}</button>`).join('');
+  $('#roomTabs').innerHTML=[...Object.entries(SHOP).map(([k,v])=>[k,v.name]),['badge','배지']].map(([k,n])=>`<button data-tab="${k}" class="${roomTab===k?'on':''}">${n}</button>`).join('');
   if(roomTab==='badge'){
     $('#roomBody').innerHTML=`<div class="badge-grid">${BADGES.map(b=>{const on=P.badges.includes(b[0]);
       return `<div class="bdg ${on?'got':'off'}"><span class="b-ico">${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></div>`}).join('')}</div>`;
@@ -2158,12 +2158,12 @@ function renderRoom(){
   $('#roomBody').innerHTML=`<div class="shop-grid">${SHOP[roomTab].items.map(([id,ico,name,price])=>{
     const key=roomTab+':'+id, own=P.owned.includes(key), on=P.equip[roomTab]===id;
     const icon=roomTab==='bg'?`<span class="si-sw" style="background:${ico}"></span>`:`<span class="si-ico">${ico}</span>`;
-    const lab=on?'착용 중':own?'갖고 있음':`🪙 ${price}`;
+    const lab=on?'착용 중':own?'갖고 있음':`${price}P`;
     return `<button class="shop-it ${on?'on':''} ${own?'owned':''} ${!own&&P.pts<price?'locked':''}" data-buy="${id}">${icon}<span class="si-name">${name}</span><span class="si-price">${lab}</span></button>`}).join('')}</div>`;
 }
 function openRoom(){
   openModal(`<button class="m-close" data-act="close" title="닫기">✕</button>
-    <div class="m-title" style="text-align:left;margin-bottom:16px">🎒 내 캐릭터</div>
+    <div class="m-title" style="text-align:left;margin-bottom:16px">내 캐릭터</div>
     <div class="room-top"><div class="ava" id="roomAva" style="--s:110px"></div>
       <div class="rt-txt"><div class="rt-pts" id="roomPts"></div><div class="rt-sub" id="roomSub"></div></div></div>
     <div class="tabs" id="roomTabs"></div><div id="roomBody"></div>
@@ -2177,7 +2177,7 @@ function roomClick(e){
   const P=prog(), id=b.dataset.buy, key=roomTab+':'+id, it=shopItem(roomTab,id);
   if(!P.owned.includes(key)){
     if(P.pts<it[3]) return toast(`포인트가 ${it[3]-P.pts}점 모자라요`);
-    P.pts-=it[3]; P.owned.push(key); if(it[3]>0) P.bought++; toast(`${roomTab==='bg'?'🎨':it[1]} ${it[2]}을(를) 샀어요!`);
+    P.pts-=it[3]; P.owned.push(key); if(it[3]>0) P.bought++; toast(`${it[2]}을(를) 샀어요!`);
   }
   P.equip[roomTab]=id; saveProg(); checkBadges(); renderRoom(); renderMe();
 }
@@ -2185,8 +2185,8 @@ $('#meCard').onclick=openRoom;
 renderMe();
 
 /* 키보드 */
-const KB=[[...'ㅂㅈㄷㄱㅅㅛㅕㅑ'],[...'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ'],['ENTER',...'ㅋㅌㅊㅍㅠㅜㅡ','BACK']];
-$('#keyboard').innerHTML=KB.map(r=>`<div class="krow">${r.map(k=>`<button class="key ${k.length>1?'wide':''}" data-k="${k}" tabindex="-1">${k==='ENTER'?'제출':k==='BACK'?'⌫ 지우기':k}</button>`).join('')}</div>`).join('');
+const KB=[[...'ㅂㅈㄷㄱㅅㅛㅕㅑ'],[...'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ'],[...'ㅋㅌㅊㅍㅠㅜㅡ','BACK']];
+$('#keyboard').innerHTML=KB.map(r=>`<div class="krow">${r.map(k=>`<button class="key ${k==='BACK'?'back':''}" data-k="${k}" tabindex="-1"${k==='BACK'?' title="지우기" aria-label="지우기"':''}>${k==='BACK'?'⌫':k}</button>`).join('')}</div>`).join('');
 $('#keyboard').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){b.blur();handleKey(b.dataset.k)}});
 function renderKeys(){$$('#keyboard [data-k]').forEach(b=>{b.classList.remove('correct','present','absent');const s=G&&G.keys[b.dataset.k];if(s)b.classList.add(s)})}
 const CODE_MAP={KeyQ:['ㅂ','ㅂㅂ'],KeyW:['ㅈ','ㅈㅈ'],KeyE:['ㄷ','ㄷㄷ'],KeyR:['ㄱ','ㄱㄱ'],KeyT:['ㅅ','ㅅㅅ'],KeyY:['ㅛ'],KeyU:['ㅕ'],KeyI:['ㅑ'],KeyO:['ㅏㅣ','ㅑㅣ'],KeyP:['ㅓㅣ','ㅕㅣ'],
@@ -2207,6 +2207,7 @@ document.addEventListener('keydown',e=>{
   if(/^[ㄱ-ㅣ]$/.test(e.key)){e.preventDefault();handleKey(sp(e.key))}
 });
 $('#passBtn').onclick=pass;
+$('#submitBtn').onclick=e=>{e.currentTarget.blur();handleKey('ENTER')};
 $('#skipTurnBtn').onclick=skipTurn;
 $('#quitBtn').onclick=quit;
 $('#helpBtn').onclick=()=>{if(!modalOpen())showHelp()};
@@ -2231,7 +2232,7 @@ function updateMakePrev(row){
   const w=makeRows[+row.dataset.i].w.replace(/\s/g,''), pv=$('.mprev',row);
   if(!w){pv.innerHTML='';return}
   const a=decompose(w);
-  if(!a){pv.innerHTML='<span class="err">완성된 한글 글자만 쓸 수 있어요 (띄어쓰기·숫자·영어·낱자 ✕)</span>';return}
+  if(!a){pv.innerHTML='<span class="err">완성된 한글 글자만 쓸 수 있어요 (띄어쓰기·숫자·영어·낱자는 쓸 수 없어요)</span>';return}
   if(a.length<2){pv.innerHTML='<span class="err">2칸 이상인 낱말을 써 주세요</span>';return}
   pv.innerHTML=a.map(j=>`<span class="mini">${j}</span>`).join('')+`<span class="mcount">${a.length}칸</span>`;
 }
@@ -2268,14 +2269,14 @@ $('#makeBtn').onclick=()=>{
   const payload={v:1,t:$('#makeTitle').value.trim()||'우리 반 낱말 문제',a:$('#makeAuthor').value.trim(),w:words};
   const code=encodeSet(payload), link=location.href.split('#')[0]+'#c='+code, isFile=location.protocol==='file:';
   $('#makeOut').innerHTML=`<div class="out"><div>
-      <h4>🔗 공유 링크 <small style="color:var(--sub);font-weight:600">· 열면 바로 이 문제로 시작해요</small></h4>
+      <h4>공유 링크 <small style="color:var(--sub);font-weight:600">· 열면 바로 이 문제로 시작해요</small></h4>
       <div class="copy-row"><input readonly value="${esc(link)}"><button class="btn primary sm" id="cpLink">복사</button></div>
-      <h4>🔑 문제 코드 <small style="color:var(--sub);font-weight:600">· 첫 화면 '불러오기' 칸에 붙여 넣어요</small></h4>
+      <h4>문제 코드 <small style="color:var(--sub);font-weight:600">· 첫 화면 '불러오기' 칸에 붙여 넣어요</small></h4>
       <div class="copy-row"><input readonly value="${esc(code)}"><button class="btn primary sm" id="cpCode">복사</button></div>
       ${isFile?'<div class="note">지금은 컴퓨터에 저장된 파일로 열려 있어서, 링크는 이 컴퓨터에서만 열려요. 사이트에 올린 뒤에 쓰거나 <b>문제 코드</b>로 공유해 주세요.</div>':''}
-      <button class="btn ghost" id="playMine">이 문제로 바로 게임 준비하기 ▶</button>
+      <button class="btn ghost" id="playMine">이 문제로 바로 게임 준비하기</button>
     </div>
-    ${isFile?'':'<div class="qr-box"><div id="qr"></div><small>📱 QR로 찍으면 바로 열려요</small></div>'}</div>`;
+    ${isFile?'':'<div class="qr-box"><div id="qr"></div><small>QR로 찍으면 바로 열려요</small></div>'}</div>`;
   $('#cpLink').onclick=()=>copyText(link); $('#cpCode').onclick=()=>copyText(code);
   $('#playMine').onclick=()=>importSet(payload,code);
   if(!isFile) loadQR().then(()=>{try{new QRCode($('#qr'),{text:link,width:190,height:190,correctLevel:QRCode.CorrectLevel.L})}catch(e){$('#qr').innerHTML='<p class="err">낱말이 많아 QR을 만들 수 없어요.<br>링크를 공유해 주세요.</p>'}}).catch(()=>{$('#qr').innerHTML='<p class="err">인터넷 연결이 없어 QR을 못 만들었어요.</p>'});
