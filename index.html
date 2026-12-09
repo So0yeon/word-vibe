@@ -424,7 +424,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
   </header>
   <main class="game-main">
     <div class="board-col"><div class="board-card">
-      <div class="board-head"><span class="chip-tag" id="tagChip"></span><span class="chip-tag light" id="lenChip"></span></div>
+      <div class="board-head"><span class="chip-tag" id="tagChip"></span><span class="chip-tag light" id="lenChip"></span><span class="chip-tag light" id="progChip" style="display:none"></span></div>
       <div class="board-wrap" id="boardWrap"><div class="board" id="board"></div></div>
       <div class="preview" id="preview"></div>
     </div></div>
@@ -497,6 +497,23 @@ function decompose(word){
   }
   return out.length?out:null;
 }
+/* ---------- 비속어 거르기 ---------- */
+const BAD=(()=>{
+  // 어디에 섞여 있어도 막는 말 (띄어쓰기·숫자·기호를 지운 뒤 검사)
+  const SUB=['씨발','시발','씨빨','씨팔','씨바','시팔','쓰발','쓰벌','씹새','씹년','씹놈','씹창','씹할','씹질','썅','좆','존나','존내','조까','좃같','개새','개색','개세끼','개쉐','개섀','개때끼','병신','븅신','빙신','병쉰','병싄','븽신','뷩신','벼엉신','병시나','병딱','ㅂㅅ','ㅄ','지랄','염병','엿먹','니미럴','느금','니애미','니에미','니엄마','애미뒤','애비뒤','엠창','후레자식','호로자식','호로새','쌍놈','쌍년','미친놈','미친년','미친새','미친개','창녀','창놈','섹스','강간','성폭행','야동','딸딸이','뒈져','뒈지','닥쳐','닥치라','꺼지라','김치녀','된장녀','한남충','맘충','급식충','틀딱','짱깨','쪽바리','깜둥이','똘추','또라이','찐따','장애새','등신새','fuck','fuk','fxck','shit','bitch','porn','pussy','asshole','dick','sex',
+    'ㅅㅂ','ㅆㅂ','ㅄ','ㅂㅅ','ㅈㄹ','ㅈㄴ','ㅁㅊ','ㄱㅅㄲ','ㅅㄲ','ㄲㅈ','ㅗㅗ'];
+  // 낱말 하나로 쓰였을 때만 막는 말 (문장 속 '씹어', '보지 않고' 같은 말은 허용)
+  const WORD=['씹','보지','자지','새꺄','새끼야','등신','꺼져','죽어','뒤져','개년','개놈'];
+  const EXC=['시발점','시발역','시발택시','시발차'];
+  const clean=t=>{t=String(t||'').toLowerCase();EXC.forEach(e=>{t=t.split(e).join(' ')});return t};
+  const flat=t=>t.replace(/[^가-힣ㄱ-ㅎㅏ-ㅣa-z]/g,'');
+  return {
+    text(t){const c=flat(clean(t)); return SUB.some(b=>c.includes(b))},
+    word(t){const c=clean(t), f=flat(c); return this.text(t)||WORD.includes(f)}
+  };
+})();
+/* 이름·제목·뜻 같은 글 / 낱말 하나 */
+const isBadText=t=>BAD.text(t), isBadWord=t=>BAD.word(t);
 /* 자모 배열로 만들 수 있는 모든 글자 묶음 (ㄱㄱ=ㄲ 또는 받침ㄱ+ㄱ 처럼 여러 가지일 수 있음) */
 function composeAll(arr){
   const n=arr.length, memo=new Map();
@@ -1801,7 +1818,8 @@ function decodeSet(code){
   for(let i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i)^KEY[i%KEY.length]^((i*31)&255);
   const o=JSON.parse(new TextDecoder().decode(b));
   if(!o||!Array.isArray(o.w)) throw new Error('bad');
-  o.w=o.w.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&(decompose(x[0])||[]).length>=2).map(x=>[x[0],String(x[1]||'')]);
+  o.w=o.w.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&(decompose(x[0])||[]).length>=2&&!isBadWord(x[0])).map(x=>[x[0],isBadText(x[1])?'':String(x[1]||'')]);
+  if(isBadText(o.t)) o.t=''; if(isBadWord(o.a)) o.a='';
   if(!o.w.length) throw new Error('empty');
   return o;
 }
@@ -1878,19 +1896,25 @@ function startGame(){
     seen.add(o.w); pool.push({w:o.w,m:o.m||'',tag:s.name,sid:s.id});
   }));
   if(!pool.length) return toast('풀 수 있는 낱말이 없어요');
+  document.querySelectorAll('#teamNames [data-tn]').forEach(inp=>{setup.teamNames[inp.dataset.tn]=inp.value});
+  if(isBadWord($('#playerName').value)) return toast('이름에 쓸 수 없는 말이 있어요');
+  if(setup.mode==='team'&&setup.teamNames.slice(0,setup.teamCount).some(isBadWord)) return toast('모둠 이름에 쓸 수 없는 말이 있어요');
   setup.minutes=clampMin($('#minInput').value);
   const team=setup.mode==='team';
-  G={mode:setup.mode,pool,queue:[],cur:null,score:0,history:[],
+  const finite=sets.every(s=>s.custom); // 직접 만든 문제만 고르면: 모든 낱말을 한 번씩 풀면 끝
+  G={mode:setup.mode,pool,queue:[],cur:null,score:0,history:[],finite,total:pool.length,
      limit:setup.timeOn?setup.minutes*60:0,left:setup.minutes*60,elapsed:0,over:false,busy:false,turn:0,
      playerName:$('#playerName').value.trim(),
      teams:team?Array.from({length:setup.teamCount},(_,i)=>({name:(setup.teamNames[i]||'').trim()||`${i+1}모둠`,color:TEAM_COLORS[i],score:0,solved:0})):null};
-  $('#tbMode').textContent=(team?'모둠전':'개인전')+' · '+(sets.length>1?`${sets.length}개 세트 섞기`:sets[0].name);
+  $('#tbMode').textContent=(team?'모둠전':'개인전')+' · '+(sets.length>1?`${sets.length}개 세트 섞기`:sets[0].name)+(finite?` · ${pool.length}문제`:'');
   $('#skipTurnBtn').style.display=team?'':'none';
   show('game'); nextWord(); renderTimer();
   clearInterval(timerId); timerId=setInterval(tick,1000);
 }
 function nextWord(){
   closeModal(); if(G.over) return;
+  if(G.finite&&G.history.length>=G.total) return allDone();
+  if(G.finite&&!G.queue.length&&!G.history.length) G.queue=shuffle([...G.pool]);
   if(!G.queue.length){
     /* 이 기기에서 아직 안 나온 낱말 먼저, 그다음 오래전에 나온 낱말 순서 */
     let log=store.get('wv_seen',[]); const at=new Map(log.map((w,i)=>[w,i]));
@@ -1910,6 +1934,8 @@ function buildBoard(){
   addRow();
   $('#tagChip').textContent=G.cur.tag;
   $('#lenChip').textContent=`${G.answer.length}칸`;
+  $('#progChip').style.display=G.finite?'':'none';
+  if(G.finite) $('#progChip').textContent=`${G.history.length+1} / ${G.total}문제`;
   fitTiles(); activateRow(0); $('#boardWrap').scrollTop=0;
 }
 function addRow(){
@@ -1961,6 +1987,7 @@ function submit(){
   const n=G.answer.length;
   if(G.input.length<n){toast(`${n}칸을 모두 채워 주세요`);return shakeRow()}
   if(compose(G.input)===null){toast('한글 글자로 만들 수 없는 조합이에요');return shakeRow()}
+  if(composeAll(G.input).some(isBadWord)){toast('쓸 수 없는 말이에요');return shakeRow()}
   if(setup.dictOn&&!inDict(G.input)){toast('사전에 없는 낱말이에요');return shakeRow()}
   const g=[...G.input], res=evaluate(g,G.answer), r=G.rowEls[G.rows.length];
   G.rows.push({g,res,team:G.teams?G.turn:null}); G.input=[]; G.busy=true;
@@ -2005,6 +2032,12 @@ function pass(){
   renderStatus();
   openModal(wordModal('패스','정답을 확인해 볼까요?',0)+
     `<div class="m-actions"><button class="btn primary big" data-act="next" data-primary>다음 문제</button></div>`,{next:nextWord});
+}
+function allDone(){
+  finish();
+  const sv=G.history.filter(h=>h.status==='solved').length;
+  openModal(`<div class="m-title">모든 문제를 다 풀었어요!</div><div class="m-sub">${G.total}문제 중 ${sv}문제를 맞혔어요</div>`+
+    `<div class="m-actions"><button class="btn primary big" data-act="res" data-primary>결과 보기</button></div>`,{res:showResults});
 }
 function skipTurn(){
   if(!G||!G.teams||G.over||G.busy||modalOpen()) return;
@@ -2285,6 +2318,7 @@ function updateMakePrev(row){
   const a=decompose(w);
   if(!a){pv.innerHTML='<span class="err">완성된 한글 글자만 쓸 수 있어요 (띄어쓰기·숫자·영어·낱자는 쓸 수 없어요)</span>';return}
   if(a.length<2){pv.innerHTML='<span class="err">2칸 이상인 낱말을 써 주세요</span>';return}
+  if(isBadWord(w)){pv.innerHTML='<span class="err">쓸 수 없는 말이에요</span>';return}
   pv.innerHTML=a.map(j=>`<span class="mini">${j}</span>`).join('')+`<span class="mcount">${a.length}칸</span>`;
 }
 $('#makeRows').addEventListener('input',e=>{
@@ -2292,11 +2326,18 @@ $('#makeRows').addEventListener('input',e=>{
   if(e.target.classList.contains('mw')){makeRows[i].w=e.target.value;updateMakePrev(row)}
   if(e.target.classList.contains('mm')) makeRows[i].m=e.target.value;
 });
+/* 한글 입력 중(조합 중)인 마지막 글자가 빠지지 않게, 화면의 입력칸 값을 그대로 다시 읽음 */
+function syncMake(){
+  const a=document.activeElement; if(a&&a.closest&&a.closest('#makeRows')) a.blur();
+  $$('#makeRows .mrow').forEach(r=>{const i=+r.dataset.i;if(makeRows[i]){makeRows[i].w=$('.mw',r).value;makeRows[i].m=$('.mm',r).value}});
+}
+$('#makeRows').addEventListener('compositionend',e=>{const row=e.target.closest('.mrow');if(row){syncMake();updateMakePrev(row)}});
+$('#makeRows').addEventListener('change',e=>{const row=e.target.closest('.mrow');if(row){syncMake();updateMakePrev(row)}});
 $('#makeRows').addEventListener('click',e=>{
-  const d=e.target.closest('.mdel'); if(!d) return;
+  const d=e.target.closest('.mdel'); if(!d) return; syncMake();
   makeRows.splice(+d.closest('.mrow').dataset.i,1); if(!makeRows.length) makeRows.push({w:'',m:''}); renderMake();
 });
-$('#addRow').onclick=()=>{makeRows.push({w:'',m:''});renderMake();const l=$$('.mw');l[l.length-1].focus()};
+$('#addRow').onclick=()=>{syncMake();makeRows.push({w:'',m:''});renderMake();const l=$$('.mw');l[l.length-1].focus()};
 let qrP=null;
 function loadQR(){
   if(window.QRCode) return Promise.resolve();
@@ -2308,12 +2349,16 @@ async function copyText(t){
   catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('복사했어요!')}catch(_){toast('복사가 안 돼요. 직접 선택해서 복사해 주세요')}ta.remove()}
 }
 $('#makeBtn').onclick=()=>{
-  const words=[];
+  syncMake(); const words=[];
+  if(isBadText($('#makeTitle').value)) return toast('문제 묶음 이름에 쓸 수 없는 말이 있어요');
+  if(isBadWord($('#makeAuthor').value)) return toast('만든 사람 이름에 쓸 수 없는 말이 있어요');
   for(const r of makeRows){
     const w=r.w.replace(/\s/g,''); if(!w) continue;
     const a=decompose(w);
     if(!a) return toast(`"${r.w}" — 완성된 한글 글자만 쓸 수 있어요`);
     if(a.length<2) return toast(`"${r.w}" — 2칸 이상인 낱말을 써 주세요`);
+    if(isBadWord(w)) return toast(`"${r.w}" — 쓸 수 없는 말이에요`);
+    if(isBadText(r.m)) return toast(`"${r.w}"의 뜻에 쓸 수 없는 말이 있어요`);
     words.push([w,r.m.trim()]);
   }
   if(!words.length) return toast('낱말을 하나 이상 써 주세요');
