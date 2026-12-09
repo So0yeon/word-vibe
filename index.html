@@ -67,6 +67,9 @@ input,textarea{font:inherit;color:inherit}
 .mc-emoji{font-size:40px;margin-bottom:10px}
 .mode-card h2{font-size:26px;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
 .mode-card p{color:var(--sub);font-size:16px;line-height:1.5}
+.home-logo{align-self:flex-start;margin:-10px 0 12px 4px;background:none;border:none;padding:4px 2px;cursor:pointer;white-space:nowrap;font-weight:900;font-size:24px;letter-spacing:-.04em;background-image:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-logo:hover,.tb-logo:hover{opacity:.75}
+button.tb-logo{border:none;padding:0;cursor:pointer}
 .privacy-note{font-size:13px;color:#B8BEC9;margin-top:4px}
 .code-box{display:flex;gap:10px;width:min(640px,100%);background:#fff;padding:8px;border-radius:18px;box-shadow:var(--shadow)}
 .code-box input{flex:1;border:none;outline:none;padding:0 12px;font-size:16px;min-width:0;background:transparent}
@@ -307,11 +310,12 @@ input,textarea{font:inherit;color:inherit}
     <button class="btn primary sm" id="codeGo">불러오기</button>
   </div>
   <button class="link-btn" id="homeHelp">📘 게임 방법 보기</button>
-  <p class="privacy-note">이 사이트는 개인정보를 수집, 저장하지 않습니다</p>
+  <p class="privacy-note">이 사이트는 개인정보를 서버에 수집·저장하지 않습니다</p>
 </section>
 
 <!-- SETUP -->
 <section id="setup" class="screen setup">
+  <button class="home-logo" data-home title="처음 화면으로">어휘사냥</button>
   <div class="panel">
     <div class="panel-head"><button class="btn ghost sm" data-home>← 처음으로</button><h2>게임 준비</h2></div>
     <div class="field">
@@ -351,7 +355,7 @@ input,textarea{font:inherit;color:inherit}
 <!-- GAME -->
 <section id="game" class="screen game">
   <header class="topbar">
-    <div class="tb-logo">어휘사냥</div>
+    <button class="tb-logo" id="tbLogo" title="처음 화면으로">어휘사냥</button>
     <div class="tb-mode" id="tbMode"></div>
     <div class="timer" id="timer"><small>남은 시간</small><span>05:00</span></div>
     <div class="tb-right">
@@ -378,10 +382,11 @@ input,textarea{font:inherit;color:inherit}
 </section>
 
 <!-- RESULTS -->
-<section id="results" class="screen setup"><div class="panel" id="resultPanel"></div></section>
+<section id="results" class="screen setup"><button class="home-logo" data-home title="처음 화면으로">어휘사냥</button><div class="panel" id="resultPanel"></div></section>
 
 <!-- MAKER -->
 <section id="make" class="screen setup">
+  <button class="home-logo" data-home title="처음 화면으로">어휘사냥</button>
   <div class="panel">
     <div class="panel-head"><button class="btn ghost sm" data-home>← 처음으로</button><h2>✏️ 문제 만들기</h2></div>
     <div class="make-meta">
@@ -1659,7 +1664,7 @@ function showHelp(){
     </div>
     <h4>풀어 쓰는 법</h4>
     <div class="split-grid">${sg.map(x=>`<span>${x}</span>`).join('')}</div>
-    <h4>점수 — 도전은 무제한, 빨리 맞힐수록 높은 점수!</h4>
+    <h4>점수 — 도전은 무제한, 적은 횟수로 맞힐수록 높은 점수!</h4>
     <div class="score-table"><span>1번 10점</span><span>2번 8점</span><span>3번 7점</span><span>4번 6점</span><span>5번 5점</span><span>6번 3점</span><span>7번~ 1점</span><span>패스 0점</span></div>
     <p>글자로 만들 수 있는 조합이면 무엇이든 넣어 볼 수 있어요. 컴퓨터 키보드로도 입력돼요 (Shift+R처럼 ㄲ을 치면 ㄱ+ㄱ으로 자동으로 풀어 써져요).</p>
   </div>
@@ -1677,6 +1682,10 @@ $$('[data-go]').forEach(b=>b.onclick=()=>{
   setup.mode=g; renderSetup(); show('setup');
 });
 $$('[data-home]').forEach(b=>b.onclick=()=>show('home'));
+$('#tbLogo').onclick=()=>{
+  if(G&&!G.over&&!confirm('게임을 그만두고 처음 화면으로 갈까요?')) return;
+  if(G&&!G.over) finish(); closeModal(); show('home');
+};
 $('#homeHelp').onclick=showHelp;
 $('#codeGo').onclick=()=>{
   const v=$('#codeInput').value.trim(); if(!v) return toast('코드나 링크를 붙여 넣어 주세요');
