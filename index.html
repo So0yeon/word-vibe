@@ -339,6 +339,10 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
         </div>
       </div>
     </div>
+    <div class="field">
+      <h3>입력 규칙 <small>사전에 없는 말을 넣으면 다시 쓰게 해요</small></h3>
+      <div class="seg" id="dictSeg"><button data-dict="on">📖 사전 낱말만</button><button data-dict="off">🔤 아무 글자 조합</button></div>
+    </div>
     <div class="field" id="teamField">
       <h3>모둠 <small>이름을 눌러 바꿀 수 있어요</small></h3>
       <div class="team-count"><button class="round" id="teamMinus">−</button><b id="teamCountLbl">4</b>모둠<button class="round" id="teamPlus">+</button></div>
@@ -437,6 +441,42 @@ function decompose(word){
     for(const j of s) out.push(...sp(j));
   }
   return out.length?out:null;
+}
+/* 자모 배열로 만들 수 있는 모든 글자 묶음 (ㄱㄱ=ㄲ 또는 받침ㄱ+ㄱ 처럼 여러 가지일 수 있음) */
+function composeAll(arr){
+  const n=arr.length, memo=new Map();
+  function go(i){
+    if(i===n) return [''];
+    if(memo.has(i)) return memo.get(i);
+    const out=[];
+    for(const cl of [1,2]){
+      if(i+cl>n) continue;
+      const ci=CHO_M[arr.slice(i,i+cl).join('')]; if(ci===undefined) continue;
+      for(const vl of [3,2,1]){
+        const a=i+cl; if(a+vl>n) continue;
+        const vi=JUNG_M[arr.slice(a,a+vl).join('')]; if(vi===undefined) continue;
+        const b=a+vl;
+        for(const fl of [0,1,2]){
+          if(b+fl>n) continue;
+          let fi=0;
+          if(fl){fi=JONG_M[arr.slice(b,b+fl).join('')]; if(fi===undefined) continue;}
+          const ch=String.fromCharCode(0xAC00+ci*588+vi*28+fi);
+          for(const r of go(b+fl)){ if(out.length>=64) break; out.push(ch+r); }
+        }
+      }
+    }
+    memo.set(i,out); return out;
+  }
+  return n?go(0):[];
+}
+/* 사전 판정: 사전 목록(dict.js)에 있거나, 문제 세트에 들어 있는 낱말이면 통과 */
+const dictSets={};
+function inDict(arr){
+  const D=window.WV_DICT, n=arr.length;
+  if(!D||!D[n]) return true; // 사전 파일이 없거나 그 길이 목록이 없으면 검사하지 않음
+  if(!dictSets[n]) dictSets[n]=new Set(D[n].split(' '));
+  const known=new Set(G?G.pool.map(o=>o.w):[]);
+  return composeAll(arr).some(w=>dictSets[n].has(w)||known.has(w));
 }
 /* 자모 배열 → 한글 글자 (안 되면 null). 받침이 가장 적은 자연스러운 묶음을 고름 */
 function compose(arr){
@@ -1666,7 +1706,7 @@ function showHelp(){
     <div class="split-grid">${sg.map(x=>`<span>${x}</span>`).join('')}</div>
     <h4>점수 — 도전은 무제한, 적은 횟수로 맞힐수록 높은 점수!</h4>
     <div class="score-table"><span>1번 10점</span><span>2번 8점</span><span>3번 7점</span><span>4번 6점</span><span>5번 5점</span><span>6번 3점</span><span>7번~ 1점</span><span>패스 0점</span></div>
-    <p>글자로 만들 수 있는 조합이면 무엇이든 넣어 볼 수 있어요. 컴퓨터 키보드로도 입력돼요 (Shift+R처럼 ㄲ을 치면 ㄱ+ㄱ으로 자동으로 풀어 써져요).</p>
+    <p>'사전 낱말만'으로 하면 국어사전에 있는 낱말만 넣을 수 있어요. '아무 글자 조합'으로 하면 글자로 만들 수 있는 조합이면 무엇이든 넣어 볼 수 있어요. 컴퓨터 키보드로도 입력돼요 (Shift+R처럼 ㄲ을 치면 ㄱ+ㄱ으로 자동으로 풀어 써져요).</p>
   </div>
   <div class="m-actions" style="margin-top:16px"><button class="btn primary" data-act="close" data-primary>알겠어요!</button></div>`,{},'wide');
 }
@@ -1727,7 +1767,7 @@ let memCustom=null; // localStorage가 막힌 환경 대비
 function getCustom(){const s=customSets();return s.length?s:(memCustom||[])}
 
 /* ---------- 게임 준비 ---------- */
-const setup={mode:'solo',selected:new Set(['daily']),timeOn:false,minutes:5,teamCount:4,teamNames:[]};
+const setup={mode:'solo',selected:new Set(['daily']),timeOn:false,dictOn:true,minutes:5,teamCount:4,teamNames:[]};
 function allSets(){
   return [...SETS,...getCustom().map(c=>({id:c.id,name:c.t,emoji:'✏️',desc:(c.a?c.a+' 님이 만듦':'직접 만든 문제'),words:c.w.map(([w,m])=>({w,m})),custom:true}))];
 }
@@ -1743,6 +1783,7 @@ function renderSetup(){
       ${s.custom?`<span class="sc-del" data-del="${s.id}">삭제</span>`:''}
     </button>`).join('');
   $$('#timeSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.time==='on')===setup.timeOn));
+  $$('#dictSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.dict==='on')===setup.dictOn));
   $('#minBox').classList.toggle('disabled',!setup.timeOn);
   $('#minInput').value=setup.minutes;
   $('#teamField').style.display=setup.mode==='team'?'':'none';
@@ -1760,6 +1801,7 @@ $('#setGrid').onclick=e=>{
   const id=c.dataset.set; setup.selected.has(id)?setup.selected.delete(id):setup.selected.add(id); renderSetup();
 };
 $('#selAll').onclick=()=>{const all=allSets();setup.selected=setup.selected.size===all.length?new Set():new Set(all.map(s=>s.id));renderSetup()};
+$('#dictSeg').onclick=e=>{const b=e.target.closest('button');if(b){setup.dictOn=b.dataset.dict==='on';renderSetup()}};
 $('#timeSeg').onclick=e=>{const b=e.target.closest('button');if(b){setup.timeOn=b.dataset.time==='on';renderSetup()}};
 const clampMin=v=>Math.max(1,Math.min(180,parseInt(v)||5));
 $('#minInput').onchange=e=>{setup.minutes=clampMin(e.target.value);e.target.value=setup.minutes};
@@ -1864,6 +1906,7 @@ function submit(){
   const n=G.answer.length;
   if(G.input.length<n){toast(`${n}칸을 모두 채워 주세요`);return shakeRow()}
   if(compose(G.input)===null){toast('한글 글자로 만들 수 없는 조합이에요');return shakeRow()}
+  if(setup.dictOn&&!inDict(G.input)){toast('사전에 없는 낱말이에요');return shakeRow()}
   const g=[...G.input], res=evaluate(g,G.answer), r=G.rowEls[G.rows.length];
   G.rows.push({g,res,team:G.teams?G.turn:null}); G.input=[]; G.busy=true;
   $('#preview').innerHTML='';
@@ -2093,5 +2136,6 @@ function fromHash(){
 fromHash();
 window.addEventListener('hashchange',fromHash);
 </script>
+<script src="dict.js" defer></script>
 </body>
 </html>
