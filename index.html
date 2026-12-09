@@ -70,6 +70,50 @@ input,textarea{font:inherit;color:inherit}
 .home-logo{align-self:flex-start;margin:-10px 0 12px 4px;background:none;border:none;padding:4px 2px;cursor:pointer;white-space:nowrap;font-weight:900;font-size:24px;letter-spacing:-.04em;background-image:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .home-logo:hover,.tb-logo:hover{opacity:.75}
 button.tb-logo{border:none;padding:0;cursor:pointer}
+/* ---------- 내 캐릭터 · 배지 ---------- */
+.ava{position:relative;width:var(--s,64px);height:var(--s,64px);border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.ava .a-body{font-size:calc(var(--s,64px)*.58);line-height:1}
+.ava .a-hat{position:absolute;top:calc(var(--s,64px)*-.2);left:50%;transform:translateX(-50%) rotate(-8deg);font-size:calc(var(--s,64px)*.4);line-height:1}
+.ava .a-item{position:absolute;right:calc(var(--s,64px)*-.06);bottom:calc(var(--s,64px)*-.04);font-size:calc(var(--s,64px)*.32);line-height:1}
+.me-mini{position:fixed;top:12px;right:16px;z-index:40;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:7px 14px 7px 8px;box-shadow:var(--shadow);text-align:left;transition:border-color .15s,transform .15s}
+.me-mini:hover{border-color:var(--blue);transform:translateY(-1px)}
+.me-mini .ava{box-shadow:none}
+.me-mini .mm-txt{display:flex;flex-direction:column;line-height:1.25}
+.me-mini .mm-txt b{font-size:14px;font-weight:900}
+.me-mini .mm-txt span{font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap}
+.me-mini.hide{display:none}
+.modal.room{width:min(820px,100%);text-align:left;position:relative}
+.m-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:900}
+@media (max-width:640px){.me-mini .mm-txt{display:none}.me-mini{padding:6px}}
+.room-top{display:flex;align-items:center;gap:26px;background:var(--soft);border-radius:24px;padding:24px 28px;margin-bottom:22px;flex-wrap:wrap}
+.room-top .rt-txt{flex:1;min-width:200px}
+.room-top .rt-pts{font-size:30px;font-weight:900}
+.room-top .rt-sub{color:var(--sub);font-weight:700;margin-top:4px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:16px}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.shop-it{position:relative;background:var(--soft);border:3px solid transparent;border-radius:18px;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800}
+.shop-it .si-ico{font-size:40px;line-height:1;height:48px;display:grid;place-items:center}
+.shop-it .si-sw{width:44px;height:44px;border-radius:50%}
+.shop-it .si-name{font-size:15px}
+.shop-it .si-price{font-size:13px;color:var(--sub)}
+.shop-it.owned .si-price{color:#16A34A}
+.shop-it.on{border-color:var(--blue);background:#EAF0FF}
+.shop-it.on .si-price{color:var(--blue)}
+.shop-it.locked{opacity:.55}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bdg{background:var(--soft);border-radius:18px;padding:16px 10px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bdg .b-ico{font-size:42px;line-height:1}
+.bdg b{font-size:15px;font-weight:900}
+.bdg small{font-size:12.5px;color:var(--sub);line-height:1.35}
+.bdg.off .b-ico{filter:grayscale(1);opacity:.35}
+.bdg.off b{color:var(--sub)}
+.bdg.got{background:linear-gradient(160deg,#FFF7DB,#FFE9A8)}
+.res-reward{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:-6px 0 18px}
+.res-reward .rr{background:linear-gradient(160deg,#FFF7DB,#FFE9A8);padding:8px 16px;border-radius:14px;font-weight:800}
+.row.grow{animation:rowgrow .3s ease}
+@keyframes rowgrow{from{transform:translateY(-10px) scale(.92)}to{transform:none}}
 .privacy-note{font-size:13px;color:#B8BEC9;margin-top:4px}
 .code-box{display:flex;gap:10px;width:min(640px,100%);background:#fff;padding:8px;border-radius:18px;box-shadow:var(--shadow)}
 .code-box input{flex:1;border:none;outline:none;padding:0 12px;font-size:16px;min-width:0;background:transparent}
@@ -292,6 +336,7 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
 </head>
 <body>
 
+<button class="me-mini" id="meCard" title="내 캐릭터 꾸미기 · 배지"><span class="ava" id="meAva" style="--s:40px"></span><span class="mm-txt"><b>내 캐릭터</b><span id="mePts"></span></span></button>
 <div id="toast" class="toast"></div>
 <div id="modalBg" class="modal-bg"><div id="modal" class="modal"></div></div>
 
@@ -355,6 +400,8 @@ button.tb-logo{border:none;padding:0;cursor:pointer}
     <button class="btn primary big" id="startBtn" style="width:100%">게임 시작 ▶</button>
   </div>
 </section>
+
+
 
 <!-- GAME -->
 <section id="game" class="screen game">
@@ -1676,7 +1723,7 @@ function openModal(html,acts={},cls=''){
 }
 function closeModal(){$('#modalBg').classList.remove('show')}
 const modalOpen=()=>$('#modalBg').classList.contains('show');
-function show(id){$$('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0)}
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0);const mc=$('#meCard');if(mc)mc.classList.toggle('hide',id==='game')}
 const tilesHTML=(arr,cls='correct')=>arr.map(j=>`<div class="tile ${cls}">${j}</div>`).join('');
 function confetti(){
   const cols=['#2F6BFF','#FFC233','#8A5CFF','#FF5A5F','#16A34A'];
@@ -1820,7 +1867,7 @@ function startGame(){
   const seen=new Set(),pool=[];
   sets.forEach(s=>s.words.forEach(o=>{
     const a=decompose(o.w); if(!a||a.length<2||seen.has(o.w)) return;
-    seen.add(o.w); pool.push({w:o.w,m:o.m||'',tag:s.emoji+' '+s.name});
+    seen.add(o.w); pool.push({w:o.w,m:o.m||'',tag:s.emoji+' '+s.name,sid:s.id});
   }));
   if(!pool.length) return toast('풀 수 있는 낱말이 없어요');
   setup.minutes=clampMin($('#minInput').value);
@@ -1852,7 +1899,7 @@ function nextWord(){
 }
 function buildBoard(){
   $('#board').innerHTML=''; G.rowEls=[];
-  for(let i=0;i<6;i++) addRow();
+  addRow();
   $('#tagChip').textContent=G.cur.tag;
   $('#lenChip').textContent=`${G.answer.length}칸`;
   fitTiles(); activateRow(0); $('#boardWrap').scrollTop=0;
@@ -1864,7 +1911,7 @@ function addRow(){
   $('#board').appendChild(r); G.rowEls.push(r); return r;
 }
 function activateRow(i){
-  while(G.rowEls.length<=i) addRow();
+  while(G.rowEls.length<=i) addRow().classList.add('grow');
   const r=G.rowEls[i];
   $$('.tile',r).forEach(t=>t.classList.remove('ghost'));
   setBadge(r); updateCurrentRow();
@@ -1938,7 +1985,7 @@ function solved(){
     const t=G.teams[G.turn]; t.score+=p; t.solved++; title=`🎉 ${esc(t.name)} 정답!`;
     G.history.push({...G.cur,status:'solved',att,p,team:G.turn});
     G.turn=(G.turn+1)%G.teams.length;
-  }else{G.score+=p;G.history.push({...G.cur,status:'solved',att,p})}
+  }else{G.score+=p;G.history.push({...G.cur,status:'solved',att,p});progSolve(att,p,G.cur.sid)}
   renderStatus(); confetti();
   openModal(wordModal(title,`${att}번 만에 맞혔어요!`,p)+
     `<div class="m-actions"><button class="btn primary big" data-act="next" data-primary>다음 문제 ▶</button></div>`,{next:nextWord});
@@ -2017,6 +2064,7 @@ function showResults(){
     const time=G.limit?`${Math.round(G.limit/60)}분 도전`:`${fmt(G.elapsed)} 동안`;
     top=`<div class="res-hero"><div class="res-label">${G.playerName?esc(G.playerName)+' 님의 ':''}최종 점수</div>
       <div class="res-score">${G.score}<small>점</small></div>
+      ${(()=>{progGameEnd();const nb=G.newBadges||[];return `<div class="res-reward"><span class="rr">🪙 +${G.score} 포인트 (모은 포인트 ${prog().pts})</span>${nb.map(b=>`<span class="rr">🏅 새 배지 ${b[1]} ${b[2]}</span>`).join('')}</div>`})()}
       <div class="res-stats"><span>⏱ ${time}</span><span>맞힌 낱말<b>${sv.length}</b></span><span>패스<b>${h.filter(x=>x.status==='pass').length}</b></span><span>평균 도전<b>${avg}번</b></span></div></div>`;
   }
   const cards=h.map(x=>`<div class="wcard ${x.status}"><div class="wc-top"><b>${esc(x.w)}</b><span class="wc-tag">${esc(x.tag)}</span>
@@ -2029,9 +2077,116 @@ function showResults(){
   show('results'); if(G.score>0||(G.teams&&G.teams.some(t=>t.score))) confetti();
 }
 
+/* ---------- 내 캐릭터 · 포인트 · 배지 (이 기기 localStorage에만 저장) ---------- */
+const SHOP={
+  body:{name:'캐릭터',items:[['chick','🐣','병아리',0],['rabbit','🐰','토끼',40],['bear','🐻','곰',40],['cat','🐱','고양이',60],['fox','🦊','여우',80],['panda','🐼','판다',100],['tiger','🐯','호랑이',150],['lion','🦁','사자',200],['owl','🦉','부엉이',250],['dragon','🐲','용',400],['unicorn','🦄','유니콘',600]]},
+  hat:{name:'모자',items:[['none','✖️','없음',0],['cap','🧢','야구모자',30],['ribbon','🎀','리본',30],['flower','🌸','꽃',50],['grad','🎓','학사모',120],['tophat','🎩','신사모자',200],['crown','👑','왕관',500]]},
+  item:{name:'소품',items:[['none','✖️','없음',0],['pencil','✏️','연필',20],['book','📚','책',50],['glass','🔍','돋보기',80],['star','⭐','별',120],['trophy','🏆','트로피',300]]},
+  bg:{name:'배경',items:[['sky','#DCE7FF','하늘',0],['mint','#C8F2E1','민트',20],['peach','#FFDCC8','복숭아',20],['lemon','#FFF1B8','레몬',30],['grape','#E3D4FF','포도',50],['sunset','linear-gradient(135deg,#FFB86B,#FF6B9A)','노을',150],['night','linear-gradient(135deg,#1E2A78,#6B4BD8)','별밤',250],['rainbow','linear-gradient(135deg,#FF9AA2,#FFDAC1,#E2F0CB,#B5EAD7,#C7CEEA)','무지개',400]]}
+};
+const BADGES=[
+  ['first','🌱','첫 정답','처음으로 낱말을 맞혔어요',p=>p.solved>=1],
+  ['solve10','📗','낱말 새싹','낱말 10개 맞히기',p=>p.solved>=10],
+  ['solve50','📘','낱말 탐험가','낱말 50개 맞히기',p=>p.solved>=50],
+  ['solve100','📙','낱말 사냥꾼','낱말 100개 맞히기',p=>p.solved>=100],
+  ['solve300','📚','낱말 박사','낱말 300개 맞히기',p=>p.solved>=300],
+  ['solve1000','👑','어휘 왕','낱말 1000개 맞히기',p=>p.solved>=1000],
+  ['oneshot','🎯','단번에!','첫 번째 도전에 맞히기',p=>p.oneShot>=1],
+  ['oneshot10','🏹','명사수','첫 번째 도전에 10번 맞히기',p=>p.oneShot>=10],
+  ['streak5','🔥','불꽃 연속','한 판에서 패스 없이 5개 연속 맞히기',p=>p.bestStreak>=5],
+  ['streak10','☄️','멈추지 않아','한 판에서 패스 없이 10개 연속 맞히기',p=>p.bestStreak>=10],
+  ['score50','💯','50점 돌파','한 판에서 50점 이상',p=>p.bestScore>=50],
+  ['score100','🚀','100점 돌파','한 판에서 100점 이상',p=>p.bestScore>=100],
+  ['day3','📅','꾸준함','3일 연속 맞히기',p=>p.bestDays>=3],
+  ['day7','🗓️','일주일 개근','7일 연속 맞히기',p=>p.bestDays>=7],
+  ['social','🏛️','사회 탐구왕','사회·역사 용어 10개 맞히기',p=>(p.bySet.social||0)>=10],
+  ['science','🔬','과학 탐구왕','과학 용어 10개 맞히기',p=>(p.bySet.science||0)>=10],
+  ['shop3','🎁','멋쟁이','꾸미기 아이템 3개 사기',p=>p.bought>=3],
+  ['rich','🪙','부자','포인트 1000점 모으기',p=>p.earned>=1000]
+];
+const PROG0={pts:0,earned:0,solved:0,oneShot:0,bestStreak:0,bestScore:0,games:0,bySet:{},lastDay:'',days:0,bestDays:0,bought:0,
+  owned:['body:chick','hat:none','item:none','bg:sky'],equip:{body:'chick',hat:'none',item:'none',bg:'sky'},badges:[]};
+let memProg=null;
+function prog(){if(!memProg)memProg=Object.assign(JSON.parse(JSON.stringify(PROG0)),store.get('wv_prog',{}));return memProg}
+function saveProg(){store.set('wv_prog',memProg)}
+const shopItem=(cat,id)=>SHOP[cat].items.find(x=>x[0]===id)||SHOP[cat].items[0];
+function avaHTML(eq){
+  eq=eq||prog().equip; const b=shopItem('body',eq.body),h=shopItem('hat',eq.hat),it=shopItem('item',eq.item),bg=shopItem('bg',eq.bg);
+  return {bg:bg[1],html:`<span class="a-body">${b[1]}</span>${eq.hat!=='none'?`<span class="a-hat">${h[1]}</span>`:''}${eq.item!=='none'?`<span class="a-item">${it[1]}</span>`:''}`};
+}
+function paintAva(el,eq){const a=avaHTML(eq);el.style.background=a.bg;el.innerHTML=a.html}
+function checkBadges(){
+  const p=prog(), got=[];
+  BADGES.forEach(b=>{if(!p.badges.includes(b[0])&&b[4](p)){p.badges.push(b[0]);got.push(b)}});
+  if(G&&!G.teams){G.newBadges=(G.newBadges||[]).concat(got)}
+  if(got.length){saveProg(); got.forEach((b,i)=>setTimeout(()=>toast(`🏅 새 배지! ${b[1]} ${b[2]}`),900+i*1600))}
+  return got;
+}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function progSolve(att,p,sid){
+  if(!G||G.teams) return;
+  const P=prog(); P.pts+=p; P.earned+=p; P.solved++; if(att===1) P.oneShot++;
+  P.bySet[sid]=(P.bySet[sid]||0)+1;
+  let k=0; for(let i=G.history.length-1;i>=0&&G.history[i].status==='solved';i--) k++;
+  P.bestStreak=Math.max(P.bestStreak,k);
+  const t=todayStr();
+  if(P.lastDay!==t){const y=new Date();y.setDate(y.getDate()-1);
+    const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+    P.days=P.lastDay===ys?P.days+1:1; P.lastDay=t; P.bestDays=Math.max(P.bestDays,P.days)}
+  saveProg(); checkBadges(); renderMe();
+}
+function progGameEnd(){
+  if(!G||G.teams||G.counted) return [];
+  G.counted=true; const P=prog(); P.games++; P.bestScore=Math.max(P.bestScore,G.score); saveProg();
+  return checkBadges();
+}
+function renderMe(){
+  const P=prog(); paintAva($('#meAva'),P.equip);
+  $('#mePts').textContent=`🪙 ${P.pts} · 🏅 ${P.badges.length}/${BADGES.length}`;
+}
+let roomTab='body';
+function renderRoom(){
+  const P=prog(); paintAva($('#roomAva'),P.equip);
+  $('#roomPts').textContent=`🪙 ${P.pts} 포인트`;
+  $('#roomSub').textContent=`맞힌 낱말 ${P.solved}개 · 배지 ${P.badges.length}/${BADGES.length}개 · 연속 ${P.days}일째`;
+  $('#roomTabs').innerHTML=[...Object.entries(SHOP).map(([k,v])=>[k,v.name]),['badge','🏅 배지']].map(([k,n])=>`<button data-tab="${k}" class="${roomTab===k?'on':''}">${n}</button>`).join('');
+  if(roomTab==='badge'){
+    $('#roomBody').innerHTML=`<div class="badge-grid">${BADGES.map(b=>{const on=P.badges.includes(b[0]);
+      return `<div class="bdg ${on?'got':'off'}"><span class="b-ico">${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></div>`}).join('')}</div>`;
+    return;
+  }
+  $('#roomBody').innerHTML=`<div class="shop-grid">${SHOP[roomTab].items.map(([id,ico,name,price])=>{
+    const key=roomTab+':'+id, own=P.owned.includes(key), on=P.equip[roomTab]===id;
+    const icon=roomTab==='bg'?`<span class="si-sw" style="background:${ico}"></span>`:`<span class="si-ico">${ico}</span>`;
+    const lab=on?'착용 중':own?'갖고 있음':`🪙 ${price}`;
+    return `<button class="shop-it ${on?'on':''} ${own?'owned':''} ${!own&&P.pts<price?'locked':''}" data-buy="${id}">${icon}<span class="si-name">${name}</span><span class="si-price">${lab}</span></button>`}).join('')}</div>`;
+}
+function openRoom(){
+  openModal(`<button class="m-close" data-act="close" title="닫기">✕</button>
+    <div class="m-title" style="text-align:left;margin-bottom:16px">🎒 내 캐릭터</div>
+    <div class="room-top"><div class="ava" id="roomAva" style="--s:110px"></div>
+      <div class="rt-txt"><div class="rt-pts" id="roomPts"></div><div class="rt-sub" id="roomSub"></div></div></div>
+    <div class="tabs" id="roomTabs"></div><div id="roomBody"></div>
+    <p class="privacy-note" style="text-align:center;margin-top:18px">포인트와 배지는 이 기기에만 저장돼요 · 개인전에서 맞힌 점수만큼 포인트가 쌓여요</p>`,{},'room');
+  $('#roomTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){roomTab=b.dataset.tab;renderRoom()}};
+  $('#roomBody').onclick=roomClick;
+  renderRoom();
+}
+function roomClick(e){
+  const b=e.target.closest('[data-buy]'); if(!b) return;
+  const P=prog(), id=b.dataset.buy, key=roomTab+':'+id, it=shopItem(roomTab,id);
+  if(!P.owned.includes(key)){
+    if(P.pts<it[3]) return toast(`포인트가 ${it[3]-P.pts}점 모자라요`);
+    P.pts-=it[3]; P.owned.push(key); if(it[3]>0) P.bought++; toast(`${roomTab==='bg'?'🎨':it[1]} ${it[2]}을(를) 샀어요!`);
+  }
+  P.equip[roomTab]=id; saveProg(); checkBadges(); renderRoom(); renderMe();
+}
+$('#meCard').onclick=openRoom;
+renderMe();
+
 /* 키보드 */
 const KB=[[...'ㅂㅈㄷㄱㅅㅛㅕㅑ'],[...'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ'],['ENTER',...'ㅋㅌㅊㅍㅠㅜㅡ','BACK']];
-$('#keyboard').innerHTML=KB.map(r=>`<div class="krow">${r.map(k=>`<button class="key ${k.length>1?'wide':''}" data-k="${k}" tabindex="-1">${k==='ENTER'?'입력':k==='BACK'?'⌫ 삭제':k}</button>`).join('')}</div>`).join('');
+$('#keyboard').innerHTML=KB.map(r=>`<div class="krow">${r.map(k=>`<button class="key ${k.length>1?'wide':''}" data-k="${k}" tabindex="-1">${k==='ENTER'?'제출':k==='BACK'?'⌫ 지우기':k}</button>`).join('')}</div>`).join('');
 $('#keyboard').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){b.blur();handleKey(b.dataset.k)}});
 function renderKeys(){$$('#keyboard [data-k]').forEach(b=>{b.classList.remove('correct','present','absent');const s=G&&G.keys[b.dataset.k];if(s)b.classList.add(s)})}
 const CODE_MAP={KeyQ:['ㅂ','ㅂㅂ'],KeyW:['ㅈ','ㅈㅈ'],KeyE:['ㄷ','ㄷㄷ'],KeyR:['ㄱ','ㄱㄱ'],KeyT:['ㅅ','ㅅㅅ'],KeyY:['ㅛ'],KeyU:['ㅕ'],KeyI:['ㅑ'],KeyO:['ㅏㅣ','ㅑㅣ'],KeyP:['ㅓㅣ','ㅕㅣ'],
