@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>워드바이브 - 자모 어휘 추론 배틀</title>
+<title>어휘사냥 - 자모 어휘 추론 배틀</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -283,7 +283,7 @@ input,textarea{font:inherit;color:inherit}
 <!-- HOME -->
 <section id="home" class="screen home active">
   <div class="logo-tiles" id="logoTiles"></div>
-  <h1 class="logo">워드바이브</h1>
+  <h1 class="logo">어휘사냥</h1>
   <p class="tagline">낱말을 <b>자모로 풀어 써서</b> 추리하는 어휘 배틀</p>
   <div class="mode-grid">
     <button class="mode-card" data-go="solo"><div class="mc-emoji">⚡</div><h2>혼자 타임어택</h2><p>제한 시간 안에 최대한 많이 맞혀요. 크롬북·태블릿에서 한 명씩.</p></button>
@@ -338,7 +338,7 @@ input,textarea{font:inherit;color:inherit}
 <!-- GAME -->
 <section id="game" class="screen game">
   <header class="topbar">
-    <div class="tb-logo">워드바이브</div>
+    <div class="tb-logo">어휘사냥</div>
     <div class="tb-mode" id="tbMode"></div>
     <div class="timer" id="timer"><small>남은 시간</small><span>05:00</span></div>
     <div class="tb-right">
@@ -642,7 +642,7 @@ function confetti(){
 function showHelp(){
   const sg=['ㄲ=ㄱ+ㄱ','ㄸ=ㄷ+ㄷ','ㅃ=ㅂ+ㅂ','ㅆ=ㅅ+ㅅ','ㅉ=ㅈ+ㅈ','ㅐ=ㅏ+ㅣ','ㅔ=ㅓ+ㅣ','ㅒ=ㅑ+ㅣ','ㅖ=ㅕ+ㅣ','ㅘ=ㅗ+ㅏ','ㅙ=ㅗ+ㅏ+ㅣ','ㅚ=ㅗ+ㅣ','ㅝ=ㅜ+ㅓ','ㅞ=ㅜ+ㅓ+ㅣ','ㅟ=ㅜ+ㅣ','ㅢ=ㅡ+ㅣ','ㄳ=ㄱ+ㅅ','ㄵ=ㄴ+ㅈ','ㄶ=ㄴ+ㅎ','ㄺ=ㄹ+ㄱ','ㄻ=ㄹ+ㅁ','ㄼ=ㄹ+ㅂ','ㄾ=ㄹ+ㅌ','ㅀ=ㄹ+ㅎ','ㅄ=ㅂ+ㅅ'];
   openModal(`
-  <div class="m-title">📘 워드바이브 게임 방법</div>
+  <div class="m-title">📘 어휘사냥 게임 방법</div>
   <div class="help">
     <p>숨어 있는 낱말을 <b>자모로 하나하나 풀어 써서</b> 맞혀요. 칸 수 = 자모 개수예요.</p>
     <div class="ex"><b>제사</b>${tilesHTML(decompose('제사'),'')}<span>5칸</span></div>
@@ -664,7 +664,7 @@ function showHelp(){
 
 /* ---------- 홈 ---------- */
 (function logo(){
-  const js=decompose('워드바이브'), st=['correct','present','correct','absent','correct','correct','present','correct','absent','correct','present'];
+  const js=decompose('어휘사냥'), st=['correct','present','correct','absent','correct','correct','present','correct','absent','correct','present'];
   $('#logoTiles').innerHTML=js.map((j,i)=>`<div class="tile ${st[i%st.length]}" style="animation-delay:${i*70}ms">${j}</div>`).join('');
 })();
 $$('[data-go]').forEach(b=>b.onclick=()=>{
